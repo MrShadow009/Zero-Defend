@@ -1,0 +1,12 @@
+Django==6.1.4
+djangorestframework==3.18.3
+channels==4.3.2
+daphne==4.2.3
+scikit-learn==1.8.0
+numpy==2.3.5
+pandas==2.2.3
+joblib>=1.5,<2
+cryptography>=46
+python-dotenv>=1
+psutil>=6,<8
+psycopg[binary]>=3.2,<4
