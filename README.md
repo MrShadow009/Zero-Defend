@@ -42,12 +42,12 @@ Vercel's filesystem and function instances are not durable, so do not use the lo
 - `SECRET_KEY` and `FILE_KEY`: long-lived secret values; keep `FILE_KEY` backed up because it encrypts vault files.
 - `HOSTS`: the deployed hostname, for example `zero-defend-live.vercel.app`.
 
-After adding the database URL to the deployment environment, run migrations and create the administrator once against that same database:
+After adding the variables to the Vercel project, link the project locally and run migrations and create the administrator once against the production database:
 
 ```powershell
-$env:DATABASE_URL = "<PostgreSQL connection URL>"
-.\.venv\Scripts\python.exe manage.py migrate
-.\.venv\Scripts\python.exe manage.py seed
+vercel link
+vercel env run -e production -- .\.venv\Scripts\python.exe manage.py migrate
+vercel env run -e production -- .\.venv\Scripts\python.exe manage.py seed
 ```
 
 The seed command prompts for the initial admin password. The administrator and data in a local `live.sqlite3` are not copied to the deployed database.
